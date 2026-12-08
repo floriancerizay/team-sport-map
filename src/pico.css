@@ -1,0 +1,35 @@
+/*
+ * Pico CSS, version conditionnelle : ne s'applique qu'aux éléments .pico (panneau, fiche club).
+ * La carte Leaflet et ses popups restent hors de sa portée.
+ * Chargé dans une couche : les styles du site (style.css) l'emportent toujours.
+ */
+@layer pico;
+@import '@picocss/pico/css/pico.conditional.min.css' layer(pico);
+
+/* Palette du site (style.css) reportée sur les variables de Pico */
+:root[data-theme='light'] {
+  --pico-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --pico-font-size: 100%;
+  --pico-line-height: 1.45;
+  --pico-border-radius: var(--rayon);
+  --pico-spacing: 0.75rem;
+  --pico-form-element-spacing-vertical: 0.35rem;
+  --pico-form-element-spacing-horizontal: 0.5rem;
+  --pico-background-color: var(--fond);
+  --pico-color: var(--texte);
+  --pico-muted-color: var(--texte-doux);
+  --pico-muted-border-color: var(--bord);
+  --pico-primary: var(--accent);
+  --pico-primary-background: var(--accent);
+  --pico-primary-underline: rgba(31, 58, 95, 0.5);
+  --pico-primary-hover: #152b47;
+  --pico-primary-hover-background: #152b47;
+  --pico-primary-focus: rgba(31, 58, 95, 0.3);
+  --pico-primary-inverse: var(--accent-texte);
+  --pico-form-element-background-color: var(--surface);
+  --pico-form-element-active-background-color: var(--surface);
+  --pico-form-element-border-color: var(--bord);
+  --pico-form-element-color: var(--texte);
+  --pico-form-element-focus-color: var(--accent);
+  --pico-card-background-color: var(--surface);
+}

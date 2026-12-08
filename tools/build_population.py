@@ -7,7 +7,7 @@ commune sont comptés dans la cellule de son centre.
 
 Usage :
   curl -o communes.json "https://geo.api.gouv.fr/communes?fields=code,nom,centre,population&format=json"
-  python3 tools/build_population.py communes.json data/france.geojson data/population.json
+  python3 tools/build_population.py communes.json public/data/france.geojson public/data/population.json
 """
 import json
 import sys

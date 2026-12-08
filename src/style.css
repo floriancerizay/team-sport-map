@@ -1,0 +1,969 @@
+/*
+ * Le panneau est la légende d'une carte murale d'école : fond sauge, encre bleu de Prusse,
+ * ocre pour ce qui est actif, filets doubles, petites capitales. La carte reste neutre.
+ */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('./fonts/eb-garamond-latin.woff2') format('woff2');
+}
+
+:root {
+  --fond: #dfe8dc;
+  --fond-carte: #f7f7f5;
+  --surface: #f7f9f4;
+  --texte: #1c2b44;
+  --texte-doux: #44546b;
+  --bord: #aebdb0;
+  --encre: #1f3a5f;
+  --accent: #1f3a5f;
+  --accent-texte: #f4d27a;
+  --ocre: #e0a63a;
+  --rayon: 2px;
+  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  background: var(--fond);
+  color: var(--texte);
+  font:
+    14px/1.45 var(--sans),
+    sans-serif;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Panneau ---------- */
+
+#panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  border-right: 3px double var(--encre);
+}
+
+#panneau > * {
+  flex-shrink: 0;
+}
+
+h1 {
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 3px double var(--encre);
+  color: var(--encre);
+  font: 700 26px/1.15 var(--serif);
+  letter-spacing: 0.04em;
+}
+header p {
+  margin: 6px 0 0;
+  color: var(--texte-doux);
+  font: 400 16px var(--serif);
+}
+
+.astuce {
+  margin: 0;
+  font: 400 16px/1.35 var(--serif);
+  color: var(--texte);
+}
+.astuce strong {
+  color: var(--encre);
+}
+
+.controles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.titre-carte {
+  margin: 0;
+  color: var(--encre);
+  font: 700 14px var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+details.bloc {
+  gap: 8px;
+}
+details.bloc > summary {
+  color: var(--encre);
+}
+.comparer {
+  width: 100%;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--bord);
+  font-weight: 600;
+}
+
+.ligne {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ligne select {
+  flex: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Boutons, onglets, pastilles de choix ---------- */
+
+select,
+button,
+input[type='range'] {
+  font: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: inherit;
+  line-height: inherit;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #fff;
+  border-color: var(--texte);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.icone {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 18px;
+  line-height: 1;
+}
+button.principal {
+  background: var(--encre);
+  color: var(--accent-texte);
+  font: 700 15px var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+button.principal:hover:not(:disabled) {
+  background: #2c4d7a;
+  border-color: #2c4d7a;
+}
+
+:is(button, summary, select, input, th button, .lien):focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+.segment button:focus-visible,
+th button:focus-visible,
+.lien-club:focus-visible {
+  outline: 3px solid var(--ocre);
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 1px var(--encre);
+}
+::selection {
+  background: color-mix(in srgb, var(--ocre) 45%, white);
+  color: var(--texte);
+}
+
+/* Sports : un seul à la fois, barre d'onglets pleine */
+.segment {
+  display: flex;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  background: var(--surface);
+}
+.segment button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  padding: 7px 4px;
+  background: transparent;
+}
+.segment button + button {
+  border-left: 1px solid var(--encre);
+}
+.segment.sports button {
+  font: 700 13px var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-inline: 2px;
+  white-space: nowrap;
+}
+.segment button[aria-pressed='true'] {
+  background: var(--ocre);
+  color: var(--texte);
+}
+.segment button:hover:not(:disabled):not([aria-pressed='true']) {
+  background: #fff;
+}
+
+/* Divisions : plusieurs possibles, pastilles à cocher marquées d'une coche */
+.bascules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bascules button {
+  flex: 1 1 auto;
+  padding: 6px 10px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  font-weight: 600;
+}
+.bascules button[aria-checked='true'] {
+  background: var(--ocre);
+  color: var(--texte);
+}
+.bascules button[aria-checked='true']::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='square'%3E%3Cpath d='M2.5 8.5l4 4 7-9'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.bascules button:disabled {
+  border-style: dashed;
+  text-decoration: line-through;
+}
+
+.case {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.pico [type='checkbox'] {
+  width: 1.25em;
+  height: 1.25em;
+  border-radius: 2px;
+}
+.pico :is(input, select) {
+  margin: 0;
+  font-size: inherit;
+}
+.pico select {
+  width: auto;
+  min-height: 36px;
+  font-weight: 600;
+}
+input[type='range'] {
+  flex: 1;
+}
+
+.desert {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--bord);
+}
+.seuil {
+  font-weight: 600;
+}
+output {
+  min-width: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 14px;
+}
+
+.alerte:empty {
+  display: none;
+}
+.alerte {
+  padding: 8px 10px;
+  border: 1.5px solid #b3261e;
+  background: #fff;
+  color: #8c1d18;
+  font-weight: 600;
+}
+.alerte button {
+  margin-left: 8px;
+  padding: 3px 10px;
+}
+
+.lien {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lien:hover:not(:disabled) {
+  background: none;
+}
+
+/* ---------- Légende (tableau des secteurs) ---------- */
+
+.legende {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  min-height: 220px;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  border: 3px double var(--encre);
+  background: var(--surface);
+}
+.legende h2 {
+  margin: 0;
+  color: var(--encre);
+  font: 700 15px var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+.defile {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  border-bottom: 1px solid var(--encre);
+  padding: 0;
+  font-weight: 400;
+  text-align: left;
+}
+th.num {
+  text-align: right;
+}
+th button {
+  width: 100%;
+  min-height: 28px;
+  padding: 3px 4px;
+  border: 0;
+  background: none;
+  color: var(--texte-doux);
+  font: 600 13px var(--serif);
+  letter-spacing: 0.04em;
+  text-align: inherit;
+}
+th button:hover:not(:disabled) {
+  background: none;
+  color: var(--encre);
+}
+th[aria-sort='ascending'] button::after,
+th[aria-sort='descending'] button::after {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 8px;
+  margin-left: 6px;
+  vertical-align: middle;
+  background: currentColor;
+  mask: var(--fleche) center / contain no-repeat;
+}
+th[aria-sort='ascending'] button::after {
+  --fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M5 0l5 8H0z'/%3E%3C/svg%3E");
+}
+th[aria-sort='descending'] button::after {
+  --fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M5 8L0 0h10z'/%3E%3C/svg%3E");
+}
+.ico {
+  vertical-align: -3px;
+}
+td {
+  padding: 5px 4px;
+  border-bottom: 1px dotted #8c9db0;
+  background: none;
+}
+tbody tr {
+  cursor: pointer;
+}
+tbody tr:hover {
+  background: #fff;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+td .club {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+td .club .lien-club {
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+td .club .lien-club:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pastille {
+  flex: none;
+  width: 22px;
+  height: 12px;
+  border: 1px solid var(--encre);
+  background: var(--c, #ccc);
+}
+.badge {
+  display: inline-block;
+  flex: none;
+  margin-left: 2px;
+  padding: 0 5px;
+  border-radius: 2px;
+  font-size: 11px;
+  background: var(--bord);
+  color: var(--texte);
+  white-space: nowrap;
+}
+.badge.n1 {
+  background: var(--accent);
+  color: var(--accent-texte);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions button {
+  flex: 1;
+  min-height: 38px;
+}
+.actions #copier {
+  flex: 0 0 auto;
+}
+#statut:empty {
+  display: none;
+}
+
+details {
+  border: 1px solid var(--encre);
+  padding: 8px 10px;
+  background: var(--surface);
+}
+details#methode {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+details[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+summary {
+  cursor: pointer;
+  font: 700 14px var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+footer {
+  margin-top: auto;
+  padding-bottom: 8px;
+  font-size: 13px;
+}
+
+/* ---------- Cartes ---------- */
+
+#cartes {
+  position: relative;
+  display: flex;
+  min-height: 0;
+}
+.carte {
+  flex: 1;
+  height: 100%;
+}
+.carte + .carte {
+  border-left: 3px double var(--encre);
+}
+.leaflet-container {
+  background: var(--fond-carte);
+  font: inherit;
+}
+.leaflet-container:not(.leaflet-dragging).leaflet-grab {
+  cursor: crosshair;
+}
+.leaflet-container:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: -3px;
+}
+.leaflet-interactive:focus {
+  outline: none;
+}
+.fond {
+  filter: grayscale(1) brightness(1.12) contrast(0.68);
+  opacity: 0.85;
+}
+
+.etiquette,
+.legende-carte {
+  padding: 4px 10px;
+  border: 1px solid var(--encre);
+  border-radius: var(--rayon);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--texte);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.etiquette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.legende-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+.legende-carte:empty {
+  display: none;
+}
+.legende-carte i {
+  display: inline-block;
+  width: 22px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+.legende-carte .hachure {
+  border: 1px solid #b3261e;
+  background: repeating-linear-gradient(45deg, #b3261e 0 2px, transparent 2px 5px);
+}
+.legende-carte .or {
+  border: 3px solid #b8860b;
+  background: transparent;
+}
+.ligue-etiq {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.logo-ligue {
+  object-fit: contain;
+}
+.saison-etiq {
+  color: var(--texte-doux);
+  font-weight: 500;
+}
+
+/* Chargement : filet ocre qui court en haut des cartes, après un court délai */
+#progression {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1200;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--ocre), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+#cartes.lent #progression {
+  opacity: 1;
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #cartes.lent #progression {
+    animation: filet 1.1s ease-out infinite;
+  }
+  button,
+  tbody tr {
+    transition:
+      background-color 0.15s ease-out,
+      box-shadow 0.15s ease-out;
+  }
+}
+@keyframes filet {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+/* ---------- Fiche club ---------- */
+
+#fiche {
+  position: absolute;
+  top: 12px;
+  left: 60px;
+  z-index: 1000;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 3px double var(--encre);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: 0 6px 24px rgba(28, 43, 68, 0.28);
+}
+#fiche .fermer {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+#fiche h2 {
+  margin: 0 32px 2px 0;
+  color: var(--encre);
+  font: 700 20px var(--serif);
+}
+.fiche-titre {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#fiche dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 10px 0;
+}
+#fiche dt {
+  color: var(--texte-doux);
+}
+#fiche dd {
+  margin: 0;
+}
+
+.frise {
+  display: flex;
+  gap: 1px;
+  margin-top: 6px;
+}
+.frise span {
+  flex: 1;
+  height: 22px;
+  border-radius: 2px;
+  border: 1px dashed var(--bord);
+}
+.frise span.n1,
+.frise-cles i.n1 {
+  background: var(--accent);
+  border-color: transparent;
+}
+.frise span.n2,
+.frise-cles i.n2 {
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  border-color: transparent;
+}
+.frise span[data-titre],
+.frise-cles i[data-titre] {
+  background: #f5c518;
+  border: 1px solid #8a6d00;
+}
+.frise-cles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.frise-cles i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border-radius: 2px;
+  border: 1px dashed var(--bord);
+  vertical-align: -1px;
+}
+.frise-legende {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--texte-doux);
+}
+
+/* ---------- Logos (repli : pastille aux initiales) ---------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--taille);
+  height: var(--taille);
+  vertical-align: middle;
+}
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.logo .initiales {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: calc(var(--taille) * 0.36);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+}
+.logo.sans img {
+  display: none;
+}
+.logo.sans .initiales {
+  display: flex;
+}
+
+.marqueur-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+/* Popup « club le plus proche par division » */
+.popup-proches .leaflet-popup-content {
+  margin: 10px 12px;
+  min-width: 190px;
+}
+.proches {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.proches ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.proches li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.proches .lien {
+  font-weight: 600;
+  text-align: left;
+  font-size: 14px;
+}
+.proches .note {
+  color: var(--texte-doux);
+}
+
+/* ---------- Mobile : carte épinglée en haut, panneau qui défile ---------- */
+
+@media (max-width: 760px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh 1fr;
+  }
+  body.comparaison {
+    grid-template-rows: 62vh 1fr;
+  }
+  #cartes {
+    grid-row: 1;
+    flex-direction: column;
+  }
+  .carte + .carte {
+    border-left: 0;
+    border-top: 3px double var(--encre);
+  }
+  #panneau {
+    grid-row: 2;
+    border-right: 0;
+    border-top: 3px double var(--encre);
+  }
+  .legende {
+    flex: 0 0 auto;
+  }
+  .defile {
+    overflow: visible;
+  }
+  #fiche {
+    top: auto;
+    bottom: 12px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-height: 42%;
+  }
+  .etiquette {
+    max-width: calc(100vw - 80px);
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+  .proches {
+    max-height: 30vh;
+  }
+}
+
+/* Cibles tactiles de 44 px */
+@media (pointer: coarse) {
+  button,
+  .pico select,
+  summary {
+    min-height: 44px;
+  }
+  .pico [type='checkbox'] {
+    width: 1.6em;
+    height: 1.6em;
+  }
+  th button {
+    min-height: 44px;
+  }
+  .leaflet-touch .leaflet-bar a {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+  }
+}
+
+/* Popups de la carte : même plaque que la légende */
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  border: 1px solid var(--encre);
+  box-shadow: none;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  color: var(--encre);
+  font: 700 18px/24px var(--sans);
+}
+
+/* Onglet sélectionné : l'anneau de focus ne peut pas être ocre sur ocre */
+.segment button[aria-pressed='true']:focus-visible {
+  outline-color: var(--encre);
+  box-shadow: inset 0 0 0 1px #fff;
+}
+details.bloc .segment.sports button {
+  min-width: 0;
+  padding-inline: 2px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.leaflet-container a.leaflet-popup-close-button span {
+  display: none;
+}
+.leaflet-container a.leaflet-popup-close-button::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+#inverser {
+  align-self: flex-start;
+  padding: 2px 0;
+}
+.actions button {
+  white-space: nowrap;
+  font: 700 14px var(--serif);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+/* Pendant un chargement, les cartes s'estompent pour ne pas montrer d'ancien état comme actuel */
+.carte {
+  transition: opacity 0.2s ease-out;
+}
+#cartes.lent .carte {
+  opacity: 0.65;
+}
+
+/* La colonne du club absorbe le manque de place (nom tronqué) ; les chiffres ne se coupent jamais */
+tbody td:first-child {
+  width: 100%;
+  max-width: 0;
+}
+td.num,
+th.num {
+  white-space: nowrap;
+}
+
+/* Boutons de zoom : même plaque que le panneau */
+.leaflet-bar {
+  border: 1px solid var(--encre);
+  border-radius: var(--rayon);
+  box-shadow: none;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--bord);
+  color: var(--encre);
+}
+.leaflet-bar a:first-child,
+.leaflet-bar a:last-child {
+  border-radius: 0;
+}
+.leaflet-bar a:last-child {
+  border-bottom: 0;
+}
+.leaflet-bar a:hover {
+  background-color: #fff;
+}

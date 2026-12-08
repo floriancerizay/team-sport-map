@@ -1,67 +1,70 @@
 # Team Sport Map
 
-Carte de France découpée en secteurs selon le **stade (ou la salle) de club professionnel le plus proche** :
+A map of France divided into sectors around the **nearest professional club stadium (or arena)**, season by season:
 
-- **Rugby** : Top 14, Pro D2
-- **Football** : Ligue 1, Ligue 2
-- **Basket** : Betclic Élite (ex-Pro A, Jeep Élite), Élite 2 (ex-Pro B)
-- **Handball** : Starligue, Proligue
+- Rugby: Top 14, Pro D2
+- Football: Ligue 1, Ligue 2
+- Basketball: Betclic Élite (formerly Pro A, Jeep Élite), Élite 2 (formerly Pro B)
+- Handball: Starligue, Proligue
+- Volleyball: Ligue A, Ligue B (men's)
 
-Fonctionnalités :
+## Features
 
-- un sport à la fois par carte (divisions combinables) ;
-- **deux cartes côte à côte** (cadrage synchronisé) pour comparer sports ou saisons ;
-- clic sur la carte → popup avec le club le plus proche **dans chaque division** (logo, distance) ;
-- **secteurs** : population et superficie de chaque secteur, zones « désertes » (à plus de X km d'un club) en hachures ;
-- export PNG de la carte (ou des deux cartes) ;
-- fiche club : stade, capacité, frise des divisions par saison, logo ;
-- état dans l'URL : `?a=2025-26~rugby.top14.prod2~football.ligue1&b=2016-17~rugby.top14`.
+- Divisions are labelled **Div. 1** and **Div. 2** for every sport, because league names change over time.
+- One sport per map, divisions can be combined.
+- Two maps side by side (synchronized view) to compare sports or seasons.
+- Click on the map: popup with the nearest club in each division (logo, distance).
+- Sectors: population and area of each sector; "empty" areas (more than X km from any club) hatched.
+- PNG export of the map (or of both maps).
+- Club card: stadium, capacity, divisions over the seasons, titles, logo.
+- State kept in the URL: `?a=2025-26~rugby.top14.prod2~football.ligue1&b=2016-17~rugby.top14`.
 
-## Stack
+The interface is in French.
 
-Site statique, sans build : HTML/CSS/JS (modules ES), [Leaflet](https://leafletjs.com),
-[d3-delaunay](https://github.com/d3/d3-delaunay) (Voronoï) et [Turf](https://turfjs.org) (découpage), chargés depuis un CDN.
+## Development
 
-## Développement
+Prerequisites: Node.js 24 or newer.
 
-```sh
-python3 -m http.server 8000
-# http://localhost:8000
+```bash
+npm install
+npm run dev           # http://localhost:5173
+npm test              # unit tests (Vitest)
+npm run lint          # ESLint
+npm run format:check  # Prettier
+npm run check-data    # data consistency check
+npm run build         # generates dist/
+npm run preview       # serves dist/ to verify the build
 ```
 
-## Déploiement
+## Data
 
-Le workflow [`pages.yml`](.github/workflows/pages.yml) publie le site tel quel sur GitHub Pages à chaque push sur `main` (il n'utilise que des chemins relatifs). Activer au préalable *Settings → Pages → Source : GitHub Actions*.
+| File                                  | Content                                                                                                               |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `public/data/sports.json`             | sports, icon, divisions (labelled Div. 1 / Div. 2)                                                                    |
+| `public/data/<sport>/clubs.json`      | clubs: name, color, Wikipedia link, logo, stadiums (`depuis` = first season in this stadium, lat/lon, capacity)       |
+| `public/data/<sport>/saisons.json`    | division line-ups by season (club ids)                                                                                |
+| `public/data/<sport>/champions.json`  | champion of each division by season                                                                                   |
+| `public/data/france.geojson`          | simplified outline of mainland France and Corsica ([france-geojson](https://github.com/gregoiredavid/france-geojson)) |
+| `public/data/population.json`         | ~5 km grid of land cells, `[ix, iy, inhabitants]` triplets (`tools/build_population.py`)                              |
+| `public/data/logos/<sport>/<id>.webp` | 64 px logos, downloaded from the `logo` field (`tools/telecharger_logos.py`)                                          |
 
-## Données
+Line-ups and stadium coordinates come from Wikipedia; report or fix any error directly in the JSON files, then run `npm run check-data`.
 
-| Fichier | Contenu |
-|---|---|
-| `data/sports.json` | sports, icône, divisions (et leurs renommages par saison) |
-| `data/<sport>/clubs.json` | clubs : nom, couleur, lien Wikipédia, logo, stades (`depuis` = 1ʳᵉ saison dans ce stade, lat/lon, capacité) |
-| `data/<sport>/saisons.json` | composition des divisions par saison (ids de clubs) |
-| `data/france.geojson` | contour métropole + Corse simplifié ([france-geojson](https://github.com/gregoiredavid/france-geojson)) |
-| `data/population.json` | grille ~5 km des cellules à terre, triplets `[ix, iy, habitants]` (`tools/build_population.py`) |
-| `data/logos/<sport>/<id>.webp` | logos 64 px, téléchargés depuis le champ `logo` (`tools/telecharger_logos.py`) |
+Logos come from Wikimedia Commons / Wikipedia (source URL in the `logo` field); they are trademarks of their owners. After adding or changing clubs: `python3 tools/telecharger_logos.py`. Without a logo, a badge with the initials is shown.
 
-Compositions et coordonnées des stades relevées sur Wikipédia ; signalez ou corrigez toute erreur
-directement dans les JSON, puis vérifiez avec :
+To add a sport: one entry in `sports.json` and a `public/data/<sport>/` folder.
 
-```sh
-node tools/verifier.mjs
-```
+Sectors are Voronoi cells computed in a local equirectangular projection (negligible difference with the geodesic distance at the scale of France), clipped on display by an SVG `clipPath` of the outline of France. Population and areas are summed over the ~5 km grid (total area 551,654 km²). Displayed distances are straight-line (haversine).
 
-Les logos proviennent de Wikimedia Commons / Wikipédia (URL source dans le champ `logo`) ; ce sont des
-marques de leurs titulaires. Après ajout ou modification de clubs : `python3 tools/telecharger_logos.py`.
-À défaut de logo, une pastille aux initiales est affichée.
+## Deployment
 
-Ajouter un sport : une entrée dans `sports.json` et un dossier `data/<sport>/`.
+The [`pages.yml`](.github/workflows/pages.yml) workflow audits dependencies, checks formatting, lints, tests, builds `dist/` and publishes it to GitHub Pages on every push to `main`. Enable _Settings → Pages → Source: GitHub Actions_ beforehand.
 
-Les secteurs sont des cellules de Voronoï calculées en projection équirectangulaire locale
-(écart négligeable avec la distance géodésique à l'échelle de la France), découpées à l'affichage par
-un `clipPath` SVG du contour de la France. Population et surfaces sont sommées sur la grille ~5 km
-(surface totale 551 654 km²). Les distances affichées sont à vol d'oiseau (haversine).
+## Dependencies and licenses
 
-## Licence
+- [Leaflet](https://leafletjs.com) (BSD-2-Clause), [d3-delaunay](https://github.com/d3/d3-delaunay) (ISC) for the Voronoi cells, [Turf](https://turfjs.org) (MIT) for the empty areas, [Pico CSS](https://picocss.com) (MIT, conditional build: panel and club card only).
+- Base map: Plan IGN (Géoplateforme). Population: INSEE via geo.api.gouv.fr.
 
-MIT (voir `LICENSE`).
+## License
+
+MIT (see `LICENSE`).

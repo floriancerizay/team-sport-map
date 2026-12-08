@@ -1,68 +1,121 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Sport Map</title>
-  <meta name="description" content="Le club de rugby, football, basket ou handball le plus proche, partout en France, saison par saison.">
-  <meta property="og:title" content="Team Sport Map">
-  <meta property="og:description" content="Le club pro le plus proche, partout en France, saison par saison.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d1d1f'/%3E%3Cpath d='M16 5 6 11v10l10 6 10-6V11z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M16 5v22M6 11l20 10M26 11 6 21' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <aside id="panneau">
-    <header>
-      <h1>Team Sport Map</h1>
-      <p>Le club pro le plus proche, partout en France.</p>
-    </header>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Team Sport Map</title>
+    <meta
+      name="description"
+      content="Le club de rugby, football, basket ou handball le plus proche, partout en France, saison par saison."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Team Sport Map" />
+    <meta
+      property="og:description"
+      content="Le club pro le plus proche, partout en France, saison par saison."
+    />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  </head>
+  <body>
+    <aside id="panneau" class="pico">
+      <header>
+        <h1>Team Sport Map</h1>
+        <p>Le club pro le plus proche, partout en France.</p>
+      </header>
+      <p id="astuce" class="astuce">
+        <strong>Cliquez sur la carte</strong> pour voir, dans chaque division, le club le plus
+        proche de ce point.
+      </p>
 
-    <div id="ctrl-a" class="controles"></div>
+      <div id="ctrl-a" class="controles"></div>
 
-    <label class="case comparer"><input type="checkbox" id="cmp-actif"> Comparer avec une 2ᵉ carte</label>
-    <div id="ctrl-b" class="controles" hidden></div>
+      <label class="case comparer"
+        ><input type="checkbox" id="cmp-actif" /> Comparer avec une 2ᵉ carte</label
+      >
+      <button type="button" id="inverser" class="lien" hidden>Inverser les cartes A et B</button>
+      <div id="ctrl-b" class="controles" hidden></div>
 
-    <details id="options">
-      <summary>Options</summary>
-      <label class="case"><input type="checkbox" id="desert-actif"> Zones désertes</label>
-      <div class="ligne" id="desert-reglage" hidden>
-        <input type="range" id="desert-km" min="75" max="200" step="5" value="120" aria-label="Seuil en km">
-        <output id="desert-valeur">120 km</output>
+      <fieldset id="desert" class="desert">
+        <label class="case"
+          ><input type="checkbox" id="desert-actif" /> Signaler les zones éloignées d’un club</label
+        >
+        <div class="ligne" id="desert-reglage" hidden>
+          <label for="desert-km" class="seuil">Distance maximale</label>
+          <input type="range" id="desert-km" min="75" max="200" step="5" value="120" />
+          <output id="desert-valeur" for="desert-km">120 km</output>
+        </div>
+        <p id="desert-stats" class="note" hidden></p>
+      </fieldset>
+
+      <div id="resultat" class="alerte" role="alert"></div>
+
+      <section class="legende" aria-labelledby="titre-legende">
+        <h2 id="titre-legende">Légende des secteurs</h2>
+        <div
+          class="segment"
+          id="tableau-choix"
+          role="radiogroup"
+          aria-label="Carte du tableau"
+          hidden
+        ></div>
+        <div class="defile">
+          <table id="secteurs">
+            <caption class="sr">
+              Population et superficie du secteur de chaque club, triables par colonne
+            </caption>
+            <thead>
+              <tr></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="limite" class="note" hidden></p>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="exporter" class="principal">Exporter en PNG</button>
+        <button type="button" id="copier">Copier le lien</button>
       </div>
-      <p id="desert-stats" class="note" hidden></p>
-    </details>
+      <p id="statut" class="note" role="status"></p>
 
-    <div id="resultat" class="note"></div>
+      <details id="methode">
+        <summary>Méthode</summary>
+        <p class="note">
+          Chaque point du territoire est rattaché au stade le plus proche (distance à vol d’oiseau),
+          ce qui dessine les secteurs, découpés sur la métropole. Population et superficie : somme
+          sur une grille d’environ 5 km, estimation et non recensement par secteur.
+        </p>
+      </details>
+      <footer class="note">
+        Population : INSEE via geo.api.gouv.fr. Logos : Wikimedia, marques de leurs titulaires. Fond
+        de carte : Plan IGN (Géoplateforme).
+      </footer>
+    </aside>
 
-    <div class="segment" id="tableau-choix" role="radiogroup" aria-label="Tableau" hidden></div>
-    <table id="secteurs">
-      <thead>
-        <tr>
+    <main id="cartes">
+      <div id="progression" aria-hidden="true"></div>
+      <div id="carte-a" class="carte"></div>
+      <div id="carte-b" class="carte" hidden></div>
+      <section id="fiche" class="pico" role="dialog" aria-labelledby="fiche-titre" hidden>
+        <button type="button" class="icone fermer" aria-label="Fermer la fiche">
+          <svg
+            class="ico"
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="square"
+          >
+            <path d="M3 3l10 10M13 3 3 13" />
+          </svg>
+        </button>
+        <div id="fiche-contenu"></div>
+      </section>
+    </main>
 
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-    <button type="button" id="exporter">Exporter en PNG</button>
-    <footer class="note">
-      Secteurs : Voronoï des stades, découpés sur la métropole. Population : INSEE via geo.api.gouv.fr. Logos : Wikimedia, marques de leurs titulaires.
-      Fond de carte : Plan IGN (Géoplateforme).
-    </footer>
-  </aside>
-
-  <main id="cartes">
-    <div id="carte-a" class="carte"></div>
-    <div id="carte-b" class="carte" hidden></div>
-    <section id="fiche" hidden>
-      <button type="button" class="icone fermer" aria-label="Fermer">×</button>
-      <div id="fiche-contenu"></div>
-    </section>
-  </main>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.1.0/turf.min.js"></script>
-  <script type="module" src="js/app.js"></script>
-</body>
+    <script type="module" src="/src/app.js"></script>
+  </body>
 </html>

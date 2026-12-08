@@ -1,0 +1,335 @@
+{
+  "2016-17": {
+    "liguea": [
+      "ajaccio",
+      "cannes",
+      "chaumont",
+      "montpellier",
+      "nantes",
+      "narbonne",
+      "nice",
+      "paris",
+      "poitiers",
+      "sete",
+      "toulouse",
+      "tours"
+    ],
+    "ligueb": [
+      "cambrai",
+      "lyon",
+      "martigues",
+      "nancy",
+      "orange-nassau",
+      "plessis",
+      "rennes",
+      "saint-nazaire",
+      "saint-quentin",
+      "strasbourg",
+      "tourcoing"
+    ]
+  },
+  "2017-18": {
+    "liguea": [
+      "ajaccio",
+      "chaumont",
+      "montpellier",
+      "nantes",
+      "nice",
+      "paris",
+      "poitiers",
+      "rennes",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "avignon",
+      "cambrai",
+      "cannes",
+      "lyon",
+      "nancy",
+      "narbonne",
+      "orange-nassau",
+      "plessis",
+      "saint-nazaire",
+      "saint-quentin"
+    ]
+  },
+  "2018-19": {
+    "liguea": [
+      "ajaccio",
+      "cannes",
+      "chaumont",
+      "montpellier",
+      "nantes",
+      "narbonne",
+      "nice",
+      "poitiers",
+      "rennes",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "avignon",
+      "cambrai",
+      "france-avenir",
+      "frejus",
+      "illac",
+      "martigues",
+      "mende",
+      "nancy",
+      "paris",
+      "plessis",
+      "saint-nazaire",
+      "saint-quentin"
+    ]
+  },
+  "2019-20": {
+    "liguea": [
+      "ajaccio",
+      "cannes",
+      "chaumont",
+      "montpellier",
+      "nantes",
+      "narbonne",
+      "nice",
+      "paris",
+      "poitiers",
+      "rennes",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "cambrai",
+      "france-avenir",
+      "frejus",
+      "illac",
+      "martigues",
+      "mende",
+      "nancy",
+      "plessis",
+      "saint-nazaire",
+      "saint-quentin"
+    ]
+  },
+  "2020-21": {
+    "liguea": [
+      "ajaccio",
+      "cambrai",
+      "cannes",
+      "chaumont",
+      "montpellier",
+      "nantes",
+      "narbonne",
+      "nice",
+      "paris",
+      "poitiers",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "france-avenir",
+      "frejus",
+      "illac",
+      "martigues",
+      "mende",
+      "nancy",
+      "plessis",
+      "saint-nazaire",
+      "saint-quentin"
+    ]
+  },
+  "2021-22": {
+    "liguea": [
+      "cambrai",
+      "cannes",
+      "chaumont",
+      "montpellier",
+      "nantes",
+      "narbonne",
+      "nice",
+      "paris",
+      "plessis",
+      "poitiers",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "ajaccio",
+      "avignon",
+      "france-avenir",
+      "frejus",
+      "illac",
+      "martigues",
+      "mende",
+      "nancy",
+      "rennes",
+      "saint-nazaire",
+      "saint-quentin"
+    ]
+  },
+  "2022-23": {
+    "liguea": [
+      "cambrai",
+      "chaumont",
+      "montpellier",
+      "nantes",
+      "narbonne",
+      "nice",
+      "paris",
+      "plessis",
+      "poitiers",
+      "saint-nazaire",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "ajaccio",
+      "avignon",
+      "cannes",
+      "france-avenir",
+      "frejus",
+      "illac",
+      "lyon",
+      "martigues",
+      "mende",
+      "nancy",
+      "rennes",
+      "saint-quentin"
+    ]
+  },
+  "2023-24": {
+    "liguea": [
+      "chaumont",
+      "illac",
+      "montpellier",
+      "nantes",
+      "narbonne",
+      "nice",
+      "paris",
+      "plessis",
+      "poitiers",
+      "saint-nazaire",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "ajaccio",
+      "cambrai",
+      "cannes",
+      "france-avenir",
+      "frejus",
+      "martigues",
+      "mende",
+      "nancy",
+      "reims",
+      "rennes",
+      "royan",
+      "saint-quentin"
+    ]
+  },
+  "2024-25": {
+    "liguea": [
+      "cannes",
+      "chaumont",
+      "montpellier",
+      "narbonne",
+      "nice",
+      "paris",
+      "plessis",
+      "poitiers",
+      "saint-nazaire",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "ajaccio",
+      "cambrai",
+      "france-avenir",
+      "frejus",
+      "illac",
+      "martigues",
+      "nancy",
+      "reims",
+      "royan",
+      "saint-quentin"
+    ]
+  },
+  "2025-26": {
+    "liguea": [
+      "ajaccio",
+      "cannes",
+      "chaumont",
+      "montpellier",
+      "narbonne",
+      "nice",
+      "paris",
+      "plessis",
+      "poitiers",
+      "saint-nazaire",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "cambrai",
+      "chalon",
+      "france-avenir",
+      "frejus",
+      "illac",
+      "martigues",
+      "nancy",
+      "reims",
+      "rennes",
+      "royan",
+      "saint-quentin"
+    ]
+  },
+  "2026-27": {
+    "liguea": [
+      "cannes",
+      "chaumont",
+      "montpellier",
+      "narbonne",
+      "nice",
+      "paris",
+      "plessis",
+      "poitiers",
+      "royan",
+      "saint-nazaire",
+      "sete",
+      "toulouse",
+      "tourcoing",
+      "tours"
+    ],
+    "ligueb": [
+      "ajaccio",
+      "cambrai",
+      "chalon",
+      "france-avenir",
+      "frejus",
+      "illac",
+      "martigues",
+      "nancy",
+      "reims",
+      "rennes",
+      "saint-quentin"
+    ]
+  }
+}

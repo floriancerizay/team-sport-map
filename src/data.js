@@ -2,10 +2,13 @@ const cache = new Map();
 
 export async function chargerJSON(url) {
   if (!cache.has(url)) {
-    cache.set(url, fetch(url).then((r) => {
-      if (!r.ok) throw new Error(`${url} : HTTP ${r.status}`);
-      return r.json();
-    }));
+    cache.set(
+      url,
+      fetch(url).then((r) => {
+        if (!r.ok) throw new Error(`${url} : HTTP ${r.status}`);
+        return r.json();
+      }),
+    );
   }
   return cache.get(url);
 }
@@ -28,17 +31,16 @@ export function stadePour(club, saison) {
 
 // Division avec le nom qu'elle portait cette saison-là (Pro B → Élite 2…).
 function ligueEn(ligue, niveau, saison) {
-  let nom = ligue.nom;
-  for (const r of ligue.renommages || []) if (r.depuis <= saison) nom = r.nom;
-  return { id: ligue.id, nom, niveau };
+  // nom : libellé stable (Div. 1) ; nomEpoque et periode : nom et logo portés cette saison-là.
+  let epoque = { nom: ligue.nom, depuis: null };
+  for (const r of ligue.noms || []) if (r.depuis <= saison) epoque = r;
+  return { id: ligue.id, nom: ligue.nom, nomEpoque: epoque.nom, periode: epoque.depuis, niveau };
 }
 
 // Divisions disputées cette saison (la Nationale n'existe qu'à partir de 2020-21).
 export function liguesDisponibles(donnees, conf, saison) {
   const compo = donnees.saisons[saison] || {};
-  return conf.ligues
-    .map((l, i) => ligueEn(l, i + 1, saison))
-    .filter((l) => compo[l.id]?.length);
+  return conf.ligues.map((l, i) => ligueEn(l, i + 1, saison)).filter((l) => compo[l.id]?.length);
 }
 
 // ligues : ids des divisions retenues.
@@ -61,17 +63,24 @@ export function clubsActifs(donnees, conf, saison, ligues) {
 
 // Division du club pour chaque saison (null si absent).
 export function frise(donnees, conf, clubId) {
-  return Object.keys(donnees.saisons).sort().map((saison) => {
-    const ligue = liguesDisponibles(donnees, conf, saison)
-      .find((l) => donnees.saisons[saison][l.id].includes(clubId)) || null;
-    return { saison, niveau: ligue?.niveau ?? null, ligue };
-  });
+  return Object.keys(donnees.saisons)
+    .sort()
+    .map((saison) => {
+      const ligue =
+        liguesDisponibles(donnees, conf, saison).find((l) =>
+          donnees.saisons[saison][l.id].includes(clubId),
+        ) || null;
+      return { saison, niveau: ligue?.niveau ?? null, ligue };
+    });
 }
 
 // Titres remportés par un club : [{ saison, ligue }].
 export function titres(donnees, conf, clubId) {
-  return Object.keys(donnees.champions).sort().flatMap((saison) =>
-    liguesDisponibles(donnees, conf, saison)
-      .filter((l) => donnees.champions[saison][l.id] === clubId)
-      .map((ligue) => ({ saison, ligue })));
+  return Object.keys(donnees.champions)
+    .sort()
+    .flatMap((saison) =>
+      liguesDisponibles(donnees, conf, saison)
+        .filter((l) => donnees.champions[saison][l.id] === clubId)
+        .map((ligue) => ({ saison, ligue })),
+    );
 }

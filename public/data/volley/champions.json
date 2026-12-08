@@ -1,0 +1,38 @@
+{
+  "2016-17": {
+    "liguea": "chaumont",
+    "ligueb": "tourcoing"
+  },
+  "2017-18": {
+    "liguea": "tours",
+    "ligueb": "cannes"
+  },
+  "2018-19": {
+    "liguea": "tours",
+    "ligueb": "paris"
+  },
+  "2020-21": {
+    "liguea": "cannes",
+    "ligueb": "plessis"
+  },
+  "2021-22": {
+    "liguea": "montpellier",
+    "ligueb": "saint-nazaire"
+  },
+  "2022-23": {
+    "liguea": "tours",
+    "ligueb": "illac"
+  },
+  "2023-24": {
+    "liguea": "saint-nazaire",
+    "ligueb": "cannes"
+  },
+  "2024-25": {
+    "liguea": "tours",
+    "ligueb": "ajaccio"
+  },
+  "2025-26": {
+    "liguea": "montpellier",
+    "ligueb": "royan"
+  }
+}

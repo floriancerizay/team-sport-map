@@ -1,0 +1,584 @@
+[
+  {
+    "id": "chaumont",
+    "nom": "Chaumont Volley-Ball 52",
+    "court": "Chaumont",
+    "ville": "Chaumont",
+    "couleur": "#e50000",
+    "wiki": "https://fr.wikipedia.org/wiki/Chaumont_Volley-Ball_52",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle Jean-Masson",
+        "lat": 48.1089,
+        "lon": 5.1359,
+        "capacite": 841
+      },
+      {
+        "depuis": "2021-22",
+        "nom": "Palestra Arena",
+        "lat": 48.0972,
+        "lon": 5.1339,
+        "capacite": 3200
+      }
+    ]
+  },
+  {
+    "id": "montpellier",
+    "nom": "Montpellier Hérault Sport Club Volley-Ball",
+    "court": "Montpellier",
+    "ville": "Montpellier",
+    "couleur": "#1a3661",
+    "wiki": "https://fr.wikipedia.org/wiki/Montpellier_H%C3%A9rault_Sport_Club_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Logo_MHSC-VB.png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Palais des sports Pierre-de-Coubertin",
+        "lat": 43.6382,
+        "lon": 3.8147,
+        "capacite": 4765
+      },
+      {
+        "depuis": "2018-19",
+        "nom": "Palais des sports Jacques-Chaban-Delmas",
+        "lat": 43.6455,
+        "lon": 3.9154,
+        "capacite": 2935
+      }
+    ]
+  },
+  {
+    "id": "tours",
+    "nom": "Tours Volley-Ball",
+    "court": "Tours",
+    "ville": "Tours",
+    "couleur": "#335aa7",
+    "wiki": "https://fr.wikipedia.org/wiki/Tours_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Logo_Tours_Volley-ball_2024.png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle Robert-Grenon",
+        "lat": 47.3833,
+        "lon": 0.6958,
+        "capacite": 3000
+      }
+    ]
+  },
+  {
+    "id": "paris",
+    "nom": "Paris Volley",
+    "court": "Paris",
+    "ville": "Paris",
+    "couleur": "#232371",
+    "wiki": "https://fr.wikipedia.org/wiki/Paris_Volley",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle Pierre-Charpy",
+        "lat": 48.8183,
+        "lon": 2.345,
+        "capacite": 1850
+      }
+    ]
+  },
+  {
+    "id": "ajaccio",
+    "nom": "GFC Ajaccio Volley-Ball",
+    "court": "Ajaccio",
+    "ville": "Ajaccio",
+    "couleur": "#e50000",
+    "wiki": "https://fr.wikipedia.org/wiki/Gaz%C3%A9lec_Football_Club_Ajaccio_volley-ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Logo_GFCO_Ajaccio_VB_(2012).jpg",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "U Palatinu",
+        "lat": 41.946,
+        "lon": 8.7747,
+        "capacite": 2989
+      }
+    ]
+  },
+  {
+    "id": "toulouse",
+    "nom": "Spacer's Toulouse Volley",
+    "court": "Toulouse",
+    "ville": "Toulouse",
+    "couleur": "#010039",
+    "wiki": "https://fr.wikipedia.org/wiki/Spacer's_Toulouse_Volley",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Spacer's_Toulouse_Volley.svg",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Palais des sports André-Brouat",
+        "lat": 43.6124,
+        "lon": 1.4356,
+        "capacite": 4338
+      }
+    ]
+  },
+  {
+    "id": "nice",
+    "nom": "Nice Volley-Ball",
+    "court": "Nice",
+    "ville": "Nice",
+    "couleur": "#015bcd",
+    "wiki": "https://fr.wikipedia.org/wiki/Nice_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Nice_Volley-Ball_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle Giamarchi/Palmeira",
+        "lat": 43.6984,
+        "lon": 7.2548,
+        "capacite": 1000
+      }
+    ]
+  },
+  {
+    "id": "poitiers",
+    "nom": "Alterna Stade Poitevin Volley-Ball",
+    "court": "Poitiers",
+    "ville": "Poitiers",
+    "couleur": "#000000",
+    "wiki": "https://fr.wikipedia.org/wiki/Alterna_Stade_poitevin_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/PoitiersVolley.jpg",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle Frédéric Lawson-Body",
+        "lat": 46.5699,
+        "lon": 0.3687,
+        "capacite": 2735
+      }
+    ]
+  },
+  {
+    "id": "nantes",
+    "nom": "Nantes-Rezé Métropole Volley",
+    "court": "Nantes-Rezé",
+    "ville": "Rezé",
+    "couleur": "#096497",
+    "wiki": "https://fr.wikipedia.org/wiki/Nantes-Rez%C3%A9_M%C3%A9tropole_Volley",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Logo_Nantes_Rez%C3%A9_M%C3%A9tropole_Volley_(2013).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle de la Trocardière",
+        "lat": 47.1815,
+        "lon": -1.5723
+      }
+    ]
+  },
+  {
+    "id": "sete",
+    "nom": "Arago de Sète",
+    "court": "Sète",
+    "ville": "Sète",
+    "couleur": "#123e86",
+    "wiki": "https://fr.wikipedia.org/wiki/Arago_de_S%C3%A8te",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Arago_de_S%C3%A8te.png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Halle des sports Louis-Marty",
+        "lat": 43.416,
+        "lon": 3.6705,
+        "capacite": 1100
+      }
+    ]
+  },
+  {
+    "id": "cannes",
+    "nom": "AS Cannes Volley-Ball",
+    "court": "Cannes",
+    "ville": "Cannes",
+    "couleur": "#cc2828",
+    "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Cannes_volley-ball",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Palais des Victoires",
+        "lat": 43.5522,
+        "lon": 6.9613,
+        "capacite": 4000
+      }
+    ]
+  },
+  {
+    "id": "narbonne",
+    "nom": "Narbonne Volley",
+    "court": "Narbonne",
+    "ville": "Narbonne",
+    "couleur": "#d64378",
+    "wiki": "https://fr.wikipedia.org/wiki/Narbonne_Volley",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Centurions_Narbonne_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Palais du Travail",
+        "lat": 43.1865,
+        "lon": 3.0022,
+        "capacite": 600
+      },
+      {
+        "depuis": "2020-21",
+        "nom": "Narbonne Arena",
+        "lat": 43.1807,
+        "lon": 3.0234
+      }
+    ]
+  },
+  {
+    "id": "tourcoing",
+    "nom": "Tourcoing Lille Métropole Volley-Ball",
+    "court": "Tourcoing",
+    "ville": "Tourcoing",
+    "couleur": "#034638",
+    "wiki": "https://fr.wikipedia.org/wiki/Tourcoing-Lille_M%C3%A9tropole_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Tourcoing-LilleMVlogo.svg",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Complexe sportif Léo-Lagrange",
+        "lat": 50.7195,
+        "lon": 3.1575,
+        "capacite": 3000
+      },
+      {
+        "depuis": "2024-25",
+        "nom": "Stab Vélodrome (Roubaix)",
+        "lat": 50.6799,
+        "lon": 3.2048
+      },
+      {
+        "depuis": "2025-26",
+        "nom": "Complexe sportif Léo-Lagrange",
+        "lat": 50.7195,
+        "lon": 3.1575,
+        "capacite": 3000
+      }
+    ]
+  },
+  {
+    "id": "rennes",
+    "nom": "Rennes Étudiants Club Volley",
+    "court": "Rennes",
+    "ville": "Rennes",
+    "couleur": "#000000",
+    "wiki": "https://fr.wikipedia.org/wiki/Rennes_%C3%89tudiants_Club_volley",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/LOGO-REC-VOLLEY-2025-COULEURS.png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle Colette-Besson",
+        "lat": 48.0897,
+        "lon": -1.6884,
+        "capacite": 2142
+      }
+    ]
+  },
+  {
+    "id": "cambrai",
+    "nom": "Cambrai Volley",
+    "court": "Cambrai",
+    "ville": "Cambrai",
+    "couleur": "#000f66",
+    "wiki": "https://fr.wikipedia.org/wiki/Cambrai_Volley",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Cambrai_Volley_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle Jean-Marie-Vanpoulle",
+        "lat": 50.1732,
+        "lon": 3.2247,
+        "capacite": 1300
+      }
+    ]
+  },
+  {
+    "id": "plessis",
+    "nom": "Plessis-Robinson Volley-Ball",
+    "court": "Plessis-Robinson",
+    "ville": "Le Plessis-Robinson",
+    "couleur": "#ffd800",
+    "wiki": "https://fr.wikipedia.org/wiki/Plessis-Robinson_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Plessis-Robinson_Volley-ball_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Espace Omnisports",
+        "lat": 48.7836,
+        "lon": 2.2554,
+        "capacite": 499
+      }
+    ]
+  },
+  {
+    "id": "saint-nazaire",
+    "nom": "Saint-Nazaire Volley-Ball Atlantique",
+    "court": "Saint-Nazaire",
+    "ville": "Saint-Nazaire",
+    "couleur": "#003090",
+    "wiki": "https://fr.wikipedia.org/wiki/Saint-Nazaire_Volley-Ball_Atlantique",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Saint-Nazaire_Volley-Ball_Atlantique_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle omnisports Pierre-de-Coubertin",
+        "lat": 47.2806,
+        "lon": -2.2086,
+        "capacite": 1521
+      }
+    ]
+  },
+  {
+    "id": "illac",
+    "nom": "AS Saint-Jean-d'Illac",
+    "court": "Saint-Jean-d'Illac",
+    "ville": "Saint-Jean-d'Illac",
+    "couleur": "#f7a400",
+    "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_illacaise",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/ASI_Volley-ball_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "La Ruche Arena (CS Pierre-Favre)",
+        "lat": 44.8074,
+        "lon": -0.8061
+      }
+    ]
+  },
+  {
+    "id": "royan",
+    "nom": "Royan Atlantique Volley-Ball",
+    "court": "Royan",
+    "ville": "Royan",
+    "couleur": "#5a6b7b",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Espace Cordouan",
+        "lat": 45.6201,
+        "lon": -1.0025
+      }
+    ]
+  },
+  {
+    "id": "nancy",
+    "nom": "Grand Nancy Volley-Ball",
+    "court": "Nancy",
+    "ville": "Nancy",
+    "couleur": "#000f66",
+    "wiki": "https://fr.wikipedia.org/wiki/Grand_Nancy_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Grand-Nancy_Volley-Ball_(logo).jpg",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Gymnase Marie-Marvingt",
+        "lat": 48.7176,
+        "lon": 6.1666,
+        "capacite": 320
+      },
+      {
+        "depuis": "2024-25",
+        "nom": "Parc des Sports Nations",
+        "lat": 48.6632,
+        "lon": 6.1756
+      }
+    ]
+  },
+  {
+    "id": "saint-quentin",
+    "nom": "Saint-Quentin Volley",
+    "court": "Saint-Quentin",
+    "ville": "Saint-Quentin",
+    "couleur": "#0000ff",
+    "wiki": "https://fr.wikipedia.org/wiki/Saint-Quentin_Volley",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Saint-Quentin_Volley_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Palais des sports Pierre-Ratte",
+        "lat": 49.8487,
+        "lon": 3.2943,
+        "capacite": 3800
+      }
+    ]
+  },
+  {
+    "id": "strasbourg",
+    "nom": "Strasbourg Volley-Ball",
+    "court": "Strasbourg",
+    "ville": "Strasbourg",
+    "couleur": "#0080ff",
+    "wiki": "https://fr.wikipedia.org/wiki/Strasbourg_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Strasbourg_Volley-Ball_(2013).jpg",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Salle Jean-Nicolas-Muller",
+        "lat": 48.5461,
+        "lon": 7.7477,
+        "capacite": 600
+      }
+    ]
+  },
+  {
+    "id": "orange-nassau",
+    "nom": "AS Orange Nassau",
+    "court": "Orange",
+    "ville": "Orange",
+    "couleur": "#f26522",
+    "wiki": "https://fr.wikipedia.org/wiki/Association_Sportive_Orange_Nassau",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/AS_Orange_Nassau_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Gymnase Maurice-Purpan",
+        "lat": 44.1484,
+        "lon": 4.8076,
+        "capacite": 499
+      }
+    ]
+  },
+  {
+    "id": "lyon",
+    "nom": "ASUL Lyon Volley-Ball",
+    "court": "Lyon",
+    "ville": "Lyon",
+    "couleur": "#2958a1",
+    "wiki": "https://fr.wikipedia.org/wiki/ASUL_Lyon_Volley-Ball",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Petit Palais des sports de Gerland",
+        "lat": 45.7241,
+        "lon": 4.8282,
+        "capacite": 1000
+      }
+    ]
+  },
+  {
+    "id": "martigues",
+    "nom": "Martigues Volley-Ball",
+    "court": "Martigues",
+    "ville": "Martigues",
+    "couleur": "#c8102e",
+    "wiki": "https://fr.wikipedia.org/wiki/Martigues_Volley-Ball",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Gymnase Julien-Olive",
+        "lat": 43.4243,
+        "lon": 5.0462,
+        "capacite": 600
+      }
+    ]
+  },
+  {
+    "id": "avignon",
+    "nom": "Avignon Volley-Ball",
+    "court": "Avignon",
+    "ville": "Avignon",
+    "couleur": "#025392",
+    "wiki": "https://fr.wikipedia.org/wiki/Avignon_Volley-Ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Logoavignon.jpg",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Palais omnisports de Champfleury",
+        "lat": 43.9406,
+        "lon": 4.8009,
+        "capacite": 1300
+      }
+    ]
+  },
+  {
+    "id": "frejus",
+    "nom": "AMSL Fréjus Var Volley",
+    "court": "Fréjus",
+    "ville": "Fréjus",
+    "couleur": "#0080ff",
+    "wiki": "https://fr.wikipedia.org/wiki/Fr%C3%A9jus_Var_Volley",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/AMSL_Fr%C3%A9jus_Volley-Ball_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Halle de Sainte-Croix",
+        "lat": 43.433,
+        "lon": 6.737,
+        "capacite": 1050
+      }
+    ]
+  },
+  {
+    "id": "mende",
+    "nom": "Mende Volley Lozère",
+    "court": "Mende",
+    "ville": "Mende",
+    "couleur": "#003366",
+    "wiki": "https://fr.wikipedia.org/wiki/Mende_Volley_Loz%C3%A8re",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Mende_Volley_Loz%C3%A8re_(logo).png",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Gymnase Piencourt",
+        "lat": 44.5199,
+        "lon": 3.5022,
+        "capacite": 350
+      }
+    ]
+  },
+  {
+    "id": "france-avenir",
+    "nom": "France Avenir (Centre national de volley-ball)",
+    "court": "France Avenir",
+    "ville": "Montpellier",
+    "couleur": "#003a8c",
+    "wiki": "https://fr.wikipedia.org/wiki/Centre_national_de_volley-ball",
+    "logo": "https://fr.wikipedia.org/wiki/Special:FilePath/Cnvb.jpg",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Halle Jacques-Shaw",
+        "lat": 43.6197,
+        "lon": 3.8668,
+        "capacite": 200
+      }
+    ]
+  },
+  {
+    "id": "chalon",
+    "nom": "Volley-Ball Chalon-sur-Saône",
+    "court": "Chalon",
+    "ville": "Chalon-sur-Saône",
+    "couleur": "#1d2255",
+    "wiki": "https://fr.wikipedia.org/wiki/Volley-Ball_Chalon-sur-Sa%C3%B4ne",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Maison des Sports",
+        "lat": 46.7793,
+        "lon": 4.8486
+      }
+    ]
+  },
+  {
+    "id": "reims",
+    "nom": "Reims Métropole Volley",
+    "court": "Reims",
+    "ville": "Reims",
+    "couleur": "#5a6b7b",
+    "stades": [
+      {
+        "depuis": "2016-17",
+        "nom": "Complexe René-Tys",
+        "lat": 49.2438,
+        "lon": 4.026
+      }
+    ]
+  }
+]

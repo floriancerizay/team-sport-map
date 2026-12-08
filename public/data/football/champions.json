@@ -1,0 +1,126 @@
+{
+  "2025-26": {
+    "ligue1": "psg",
+    "ligue2": "troyes"
+  },
+  "2024-25": {
+    "ligue1": "psg",
+    "ligue2": "lorient"
+  },
+  "2023-24": {
+    "ligue1": "psg",
+    "ligue2": "auxerre"
+  },
+  "2022-23": {
+    "ligue1": "psg",
+    "ligue2": "le-havre"
+  },
+  "2021-22": {
+    "ligue1": "psg",
+    "ligue2": "toulouse"
+  },
+  "2020-21": {
+    "ligue1": "lille",
+    "ligue2": "troyes"
+  },
+  "2019-20": {
+    "ligue1": "psg",
+    "ligue2": "lorient"
+  },
+  "2018-19": {
+    "ligue1": "psg",
+    "ligue2": "metz"
+  },
+  "2017-18": {
+    "ligue1": "psg",
+    "ligue2": "reims"
+  },
+  "2016-17": {
+    "ligue1": "monaco",
+    "ligue2": "strasbourg"
+  },
+  "2015-16": {
+    "ligue1": "psg",
+    "ligue2": "nancy"
+  },
+  "2014-15": {
+    "ligue1": "psg",
+    "ligue2": "troyes"
+  },
+  "2013-14": {
+    "ligue1": "psg",
+    "ligue2": "metz"
+  },
+  "2012-13": {
+    "ligue1": "psg",
+    "ligue2": "monaco"
+  },
+  "2011-12": {
+    "ligue1": "montpellier",
+    "ligue2": "bastia"
+  },
+  "2010-11": {
+    "ligue1": "lille",
+    "ligue2": "evian-tg"
+  },
+  "2009-10": {
+    "ligue1": "om",
+    "ligue2": "caen"
+  },
+  "2008-09": {
+    "ligue1": "bordeaux",
+    "ligue2": "lens"
+  },
+  "2007-08": {
+    "ligue1": "ol",
+    "ligue2": "le-havre"
+  },
+  "2006-07": {
+    "ligue1": "ol",
+    "ligue2": "metz"
+  },
+  "2005-06": {
+    "ligue1": "ol",
+    "ligue2": "valenciennes"
+  },
+  "2004-05": {
+    "ligue1": "ol",
+    "ligue2": "nancy"
+  },
+  "2003-04": {
+    "ligue1": "ol",
+    "ligue2": "saint-etienne"
+  },
+  "2002-03": {
+    "ligue1": "ol",
+    "ligue2": "toulouse"
+  },
+  "2001-02": {
+    "ligue1": "ol",
+    "ligue2": "ac-ajaccio"
+  },
+  "2000-01": {
+    "ligue1": "nantes",
+    "ligue2": "sochaux"
+  },
+  "1999-00": {
+    "ligue1": "monaco",
+    "ligue2": "lille"
+  },
+  "1998-99": {
+    "ligue1": "bordeaux",
+    "ligue2": "saint-etienne"
+  },
+  "1997-98": {
+    "ligue1": "lens",
+    "ligue2": "nancy"
+  },
+  "1996-97": {
+    "ligue1": "monaco",
+    "ligue2": "chateauroux"
+  },
+  "1995-96": {
+    "ligue1": "auxerre",
+    "ligue2": "caen"
+  }
+}
